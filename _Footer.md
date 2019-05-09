@@ -1,4 +1,4 @@
-Alignment
+## First step: alignment of the raw
 
 bwa mem -q /home/iprada/small_size_projects/canonical_hg38/hg38.fa unknown_circle_reads_1.fastq unknown_circle_reads_2.fastq > unknown_circle.sam
 
