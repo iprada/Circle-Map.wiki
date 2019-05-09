@@ -1,0 +1,25 @@
+Alignment
+
+bwa mem -q /home/iprada/small_size_projects/canonical_hg38/hg38.fa unknown_circle_reads_1.fastq unknown_circle_reads_2.fastq > unknown_circle.sam
+
+To qname-bam
+
+samtools sort -n -o qname_unknown_circle.bam unknown_circle.sam
+to sorted bam
+samtools sort -o sort_unknown_circle.bam unknown_circle.sam
+
+#extract reads 
+Circle-Map ReadExtractor -i qname_unknown_circle.bam
+
+# sort SV reads 
+samtools sort -o sort_circle_qname_unknown_circle.bam circle_qname_unknown_circle.bam
+
+Index
+samtools index sort_circle_qname_unknown_circle.bam
+samtools index sort_unknown_circle.bam
+
+#realign 
+
+Circle-Map Realign -i sort_circle_qname_unknown_circle.bam -qbam qname_unknown_circle.bam -sbam sort_unknown_circle.bam -fasta /home/iprada/small_size_projects/canonical_hg38/hg38.fa -o my_unknown_circle.bed
+
+
