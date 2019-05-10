@@ -4,8 +4,8 @@ This is a tutorial explaining step by step how to go from the raw data (the fast
 
 * GNU/Linux
 * The Burrows Wheeler aligner ([BWA](https://github.com/lh3/bwa))
-* ([SAMtools](https://github.com/samtools/samtools))
-* ([Circle-Map](https://github.com/iprada/Circle-Map))
+* [SAMtools](https://github.com/samtools/samtools)
+* [Circle-Map](https://github.com/iprada/Circle-Map)
 
 
 # Step 1: preparing and downloading the data
