@@ -1,3 +1,11 @@
+In this tutorial we will go step by step from the raw data (the fastq files) to a interpretable, tab separated [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html) 
+
+
+
+use a minimal example of of reads simulated from a circular DNA formed from the human genome
+
+
+
 ## First step: alignment of the raw
 
 bwa mem -q /home/iprada/small_size_projects/canonical_hg38/hg38.fa unknown_circle_reads_1.fastq unknown_circle_reads_2.fastq > unknown_circle.sam
