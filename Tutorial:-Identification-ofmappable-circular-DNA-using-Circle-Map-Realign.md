@@ -101,6 +101,6 @@ Finally, we are ready to use **Circle-Map Realign** to detect the circular DNA. 
 
 And with following command:
 
-Circle-Map Realign -i sort_circle_qname_unknown_circle.bam -qbam qname_unknown_circle.bam -sbam sort_unknown_circle.bam -fasta hg38.fa -o my_unknown_circle.bed
+    Circle-Map Realign -i sort_circle_qname_unknown_circle.bam -qbam qname_unknown_circle.bam -sbam sort_unknown_circle.bam -fasta hg38.fa -o my_unknown_circle.bed
 
 
