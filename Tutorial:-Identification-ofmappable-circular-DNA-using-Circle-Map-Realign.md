@@ -1,4 +1,6 @@
-In this tutorial we will go step by step from the raw data (the fastq files) to a interpretable, tab separated [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html) 
+This is a tutorial explaining step by step how to go from the raw data (the fastq files) to a interpretable, tab separated [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html) indicating the chromosomal coordinates of DNA circles.
+
+### Requirements to run this tutorial
 
 
 
