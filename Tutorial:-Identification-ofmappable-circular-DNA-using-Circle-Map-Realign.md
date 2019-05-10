@@ -58,42 +58,49 @@ We will sort the SAM file by read name and convert it to BAM ( SAM binary format
 
 This file is used by Circle-Map to extract the circular DNA read candidates and to estimate the paremeters of the prior distribution.
 
+We also need to sort the BAM file by the leftmost mapping coordinate:
+
+    samtools sort -n -o sorted_unknown_circle.bam unknown_circle.sam
+
+This file is used by Circle-Map to calculate the genomic coverage metrics.
+
 **Notes:**
 
-* In case you have a computer with many cores, you can speed up this command by increasing the number of threads using SAMtools sort **-@** option
+* In case you have a computer with many cores, you can speed up this commands by increasing the number of threads using SAMtools sort **-@** option
 
 
 Now, we will extract the reads that indicate circular DNA rearrangements ( partially mapped reads and discordant read pairs) using Circle-Map:
 
-    Circle-Map ReadExtractor -i qname_unknown_circle.bam -o 
+    Circle-Map ReadExtractor -i qname_unknown_circle.bam -o circular_read_candidates.bam
 
 And we will sort the read candidates by coordinate with SAMtools:
 
-    samtools sort -o sort_circle_qname_unknown_circle.bam circular_read_candidates.bam
+    samtools sort -o sort_circular_read_candidates.bam circular_read_candidates.bam
 
 **Notes:**
 
 * In case you have a computer with many cores, you can speed up this command by increasing the number of threads using SAMtools sort **-@** option
 
+### Indexing the BAM files
+To finish this step, we need to index the BAM file:
+
+    samtools index sort_circular_read_candidates.bam
+    samtools index sorted_unknown_circle.bam
+
+This command will generate two BAI files, so that **Circle-Map** can retrieve efficiently the aligned reads from the sorted candidate circular and raw BAM files
 
 
+# Step 4: Detecting the circular DNA
 
+Finally, we are ready to use **Circle-Map Realign** to detect the circular DNA. Circle-Map will take as input the following files we have generated above:
 
-to sorted bam
-samtools sort -o sort_unknown_circle.bam unknown_circle.sam
+ * **sort_circular_read_candidates.bam**: The circular DNA read candidates. Used for detecting the circular DNA
+ * **qname_unknown_circle.bam**: The read name sorted BAM file. Used for calculating the realignment prior
+ * **sorted_unknown_circle.bam**: The coordinate sorted BAM. Used for calculating circular DNA coverage metrics
+ * **hg38.fa**: Reference sequence. Used for realignment of the partially mapped reads.
 
-#extract reads 
-Circle-Map ReadExtractor -i qname_unknown_circle.bam
+And with following command:
 
-# sort SV reads 
-samtools sort -o sort_circle_qname_unknown_circle.bam circle_qname_unknown_circle.bam
-
-Index
-samtools index sort_circle_qname_unknown_circle.bam
-samtools index sort_unknown_circle.bam
-
-#realign 
-
-Circle-Map Realign -i sort_circle_qname_unknown_circle.bam -qbam qname_unknown_circle.bam -sbam sort_unknown_circle.bam -fasta /home/iprada/small_size_projects/canonical_hg38/hg38.fa -o my_unknown_circle.bed
+Circle-Map Realign -i sort_circle_qname_unknown_circle.bam -qbam qname_unknown_circle.bam -sbam sort_unknown_circle.bam -fasta hg38.fa -o my_unknown_circle.bed
 
 
