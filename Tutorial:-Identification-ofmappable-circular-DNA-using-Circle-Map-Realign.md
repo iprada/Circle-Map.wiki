@@ -60,7 +60,7 @@ This file is used by Circle-Map to extract the circular DNA read candidates and 
 
 We also need to sort the BAM file by the leftmost mapping coordinate:
 
-    samtools sort -n -o sorted_unknown_circle.bam unknown_circle.sam
+    samtools sort -o sorted_unknown_circle.bam unknown_circle.sam
 
 This file is used by Circle-Map to calculate the genomic coverage metrics.
 
