@@ -103,4 +103,11 @@ And with following command:
 
     Circle-Map Realign -i sort_circle_qname_unknown_circle.bam -qbam qname_unknown_circle.bam -sbam sort_unknown_circle.bam -fasta hg38.fa -o my_unknown_circle.bed
 
+This commands generate a BED file with the following output circular DNA coordinates:
+
+    chr7    143911105       143917553       12      7       251.0   29.97115384615385       5.408852146902424       1.0  0.9988734509951184       0.0
+
+Which indeed, has the coordinate from where we have simulate the circular DNA:
+
+    chr7    143911105       143917553
 
