@@ -48,12 +48,37 @@ This generates a SAM file, which contains the information about where and how th
  * We use the **-q** option to assign independent mapping quality scores to split read alignments in BWA. This improves the estimation of the breakpoint graph weights in Circle-Map probabilistic model.
  * In case you have a computer with many cores, you can win speed by increasing the number of threads using BWA **-t** option.
 
-# Step 3: Preparing the files for **Circle-Map Realign**
+# Step 3: Preparing the files for **Circle-Map**
+
+In this step, we will process the the SAM files in order to fit the formats required by Circle-Map.
+
+We will sort the SAM file by read name and convert it to BAM ( SAM binary format) using:
+
+    samtools sort -n -o qname_unknown_circle.bam unknown_circle.sam
+
+This file is used by Circle-Map to extract the circular DNA read candidates and to estimate the paremeters of the prior distribution.
+
+**Notes:**
+
+* In case you have a computer with many cores, you can speed up this command by increasing the number of threads using SAMtools sort **-@** option
 
 
-To qname-bam
+Now, we will extract the reads that indicate circular DNA rearrangements ( partially mapped reads and discordant read pairs) using Circle-Map:
 
-samtools sort -n -o qname_unknown_circle.bam unknown_circle.sam
+    Circle-Map ReadExtractor -i qname_unknown_circle.bam -o 
+
+And we will sort the read candidates by coordinate with SAMtools:
+
+    samtools sort -o sort_circle_qname_unknown_circle.bam circular_read_candidates.bam
+
+**Notes:**
+
+* In case you have a computer with many cores, you can speed up this command by increasing the number of threads using SAMtools sort **-@** option
+
+
+
+
+
 to sorted bam
 samtools sort -o sort_unknown_circle.bam unknown_circle.sam
 
