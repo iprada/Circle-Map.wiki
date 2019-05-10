@@ -2,6 +2,9 @@ This is a tutorial explaining step by step how to go from the raw data (the fast
 
 ### Requirements to run this tutorial
 
+* GNU/Linux computer
+* The Burrows Wheeler aligner ([BWA](https://github.com/lh3/bwa))
+
 
 
 use a minimal example of of reads simulated from a circular DNA formed from the human genome
