@@ -2,8 +2,10 @@ This is a tutorial explaining step by step how to go from the raw data (the fast
 
 ### Requirements to run this tutorial
 
-* GNU/Linux computer
+* GNU/Linux
 * The Burrows Wheeler aligner ([BWA](https://github.com/lh3/bwa))
+* ([SAMtools](https://github.com/samtools/samtools))
+
 
 
 
