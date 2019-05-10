@@ -32,8 +32,9 @@ Finally we need create the index of the reference genome, which are a set of fil
  
     bwa index hg38.fa
 
+And with the following command for Circle-Map index:
 
-
+    samtools faidx hg38.fa
 
 # Step 2: Alignment of the reads to the reference genome
 
