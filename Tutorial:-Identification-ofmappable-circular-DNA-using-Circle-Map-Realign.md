@@ -1,15 +1,28 @@
-This is a tutorial explaining step by step how to go from the raw data (the fastq files) to a interpretable, tab separated [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html) indicating the chromosomal coordinates of DNA circles. To make the tutorial, we have simulated Illumina reads coming from a circular DNA from some unknown region of the genome. The aim of this tutorial is to use **Circle-Map** in order to recapitulate the circular DNA origin.
+This is a tutorial explaining step by step how to go from the raw data (the fastq files) to a interpretable, tab separated [BED file](https://genome.ucsc.edu/FAQ/FAQformat.html) indicating the chromosomal coordinates of DNA circles. To make the tutorial, we have simulated Illumina reads coming from a circular DNA from some unknown region of the human genome. The aim of this tutorial is to use **Circle-Map** in order to recapitulate the circular DNA origin.
 
 ### Requirements to run this tutorial
 
 * GNU/Linux
 * The Burrows Wheeler aligner ([BWA](https://github.com/lh3/bwa))
 * ([SAMtools](https://github.com/samtools/samtools))
+* ([Circle-Map](https://github.com/iprada/Circle-Map))
 
 
+# Step 1: preparing and downloading the data
+
+The first thing we need to do, is to download the human genome reference. In this tutorial we will use the hg38 version, which can be downloaded from UCSC using:
+
+    wget http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
 
 
-use a minimal example of of reads simulated from a circular DNA formed from the human genome
+Now, decompress it using **gzip**:
+
+    gunzip -d hg38.fa.gz
+
+Finally we need create the index of the reference genome, which are a set of files required by the aligner to map the reads to genome. They can be created using the following command:
+ 
+    bwa index hg38.fa
+
 
 
 
