@@ -10,7 +10,16 @@ This is a tutorial explaining step by step how to go from the raw data (the fast
 
 # Step 1: preparing and downloading the data
 
-The first thing we need to do, is to download the human genome reference. In this tutorial we will use the hg38 version, which can be downloaded from UCSC using:
+### Downloading the raw data
+
+We can download the left and right Illumina reads using the following commands: 
+
+    wget https://raw.githubusercontent.com/iprada/Circle-Map/master/tutorial/unknown_circle_reads_1.fastq
+    wget https://raw.githubusercontent.com/iprada/Circle-Map/master/tutorial/unknown_circle_reads_2.fastq
+
+### Downloading and preparing the reference genome
+
+Once we have the raw data, we need to  download the human genome reference, to map the reads back to the genome. In this tutorial we will use the hg38 version, which can be downloaded from UCSC using:
 
     wget http://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
 
@@ -26,9 +35,21 @@ Finally we need create the index of the reference genome, which are a set of fil
 
 
 
-## First step: alignment of the raw
+# Step 2: Alignment of the reads to the reference genome
 
-bwa mem -q /home/iprada/small_size_projects/canonical_hg38/hg38.fa unknown_circle_reads_1.fastq unknown_circle_reads_2.fastq > unknown_circle.sam
+Now, we  can begin our workflow to detect the circular DNA. We need to align the Illumina reads back to the reference genome. For this case, we will use the algorithm MEM under BWA and we will invoke it as follows:
+
+    bwa mem -q hg38.fa unknown_circle_reads_1.fastq unknown_circle_reads_2.fastq > unknown_circle.sam
+
+This generates a SAM file, which contains the information about where and how the reads have aligned to the genome.
+
+**Notes:**
+
+ * We use the **-q** option to assign independent mapping quality scores to split read alignments in BWA. This improves the estimation of the breakpoint graph weights in Circle-Map probabilistic model.
+ * In case you have a computer with many cores, you can win speed by increasing the number of threads using BWA **-t** option.
+
+# Step 3: Preparing the files for **Circle-Map Realign**
+
 
 To qname-bam
 
