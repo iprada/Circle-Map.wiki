@@ -30,6 +30,40 @@ This argument must take as input the name (e.g *my_beautiful_circles.bed*) of th
 
 ### Alignment options
 
+    -n , --nhits          Number of realignment attempts. Default: 10
+
+UNDER DEVELOPMENT
+
+    -p , --cut_off        Probability cut-off for considering a soft-clipped as realigned: Default: 0.99
+
+UNDER DEVELOPMENT
+
+    -m , --min_sc         Minimum soft-clipped length to attempt the realignment. Default: 6
+
+UNDER DEVELOPMENT
+
+    -g , --gap_open       Gap open penalty in the position specific scoring matrix. Default: 5
+
+UNDER DEVELOPMENT
+
+    -e , --gap_ext        Gap extension penalty in the position specific scoring matrix. Default: 1
+
+UNDER DEVELOPMENT
+
+    -q , --mapq           Minimum mapping quality allowed in the supplementary alignments. Default: 20
+
+UNDER DEVELOPMENT
+
+    -Q , --split_quality Minium split score to output an interval. Default (0.0)
+
+UNDER DEVELOPMENT
+
+    -R, --remap_splits    Remap probabilistacally bwa-mem split reads
+
+UNDER DEVELOPMENT
+
+                        
+     
 ***
 ***
 
