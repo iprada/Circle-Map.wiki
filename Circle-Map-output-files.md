@@ -83,7 +83,7 @@ Values between 0-0.33 indicate that there is a decrease in coverage. This is ver
 *11. Coverage continuity*
 
 
-This column indicates the fraction of bases not covered by reads within the circular DNA detection coordinates. ¨
+This column indicates the fraction of bases not covered by reads within the circular DNA detection coordinates. 
 
 **Note**
 
