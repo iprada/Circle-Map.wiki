@@ -104,6 +104,10 @@ And with following command:
 
     Circle-Map Realign -i sort_circular_read_candidates.bam -qbam qname_unknown_circle.bam -sbam sorted_unknown_circle.bam -fasta hg38.fa -o my_unknown_circle.bed
 
+**Notes:**
+
+* In case you have a computer with many cores, you can speed up this command by increasing the number of threads using Circle-Map Realign **-t** option
+
 You can look at the output using the command:
 
     less -S my_unknown_circle.bed
