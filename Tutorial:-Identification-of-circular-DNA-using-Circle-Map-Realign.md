@@ -112,7 +112,7 @@ You can look at the output using the command:
 
     less -S my_unknown_circle.bed
 
-Where we can see the generated BED file with the following ocircular DNA coordinates in BED format:
+Where we can see the generated BED file with the following circular DNA coordinates in BED format:
 
     chr7    143911105       143917553       12      7       251.0   29.97115384615385       5.408852146902424       1.0  0.9988734509951184       0.0
 
