@@ -32,25 +32,34 @@ This argument must take as input the name (e.g *my_beautiful_circles.bed*) of th
 
     -n , --nhits          Number of realignment attempts. Default: 10
 
-UNDER DEVELOPMENT
+This argument must take as input an integer indicating the the number of suboptimal alignments to look for before giving up the search. The default value is set to 10 as as it will look to a enough number of suboptimal hits without substantially losing speed.
+
 
     -p , --cut_off        Probability cut-off for considering a soft-clipped as realigned: Default: 0.99
 
-UNDER DEVELOPMENT
+This argument must take as input a float indicating the realignment probability cut-off for the soft-clipped reads. Unless you have a very good reason to modify this parameter, we suggest you always run your analysis using the default setting.
 
-    -m , --min_sc         Minimum soft-clipped length to attempt the realignment. Default: 6
 
-UNDER DEVELOPMENT
+    -m , --min_sc         Minimum soft-clipped length to attempt the realignment. Default: 5
+
+This argument must take as input an integer indicating the minimum length required for Circle-Map to try to realign a soft-clipped read. If you increase the value Circle-Map will run faster, but the sensitivity will be decreased.
+
+
 
     -g , --gap_open       Gap open penalty in the position specific scoring matrix. Default: 5
 
-UNDER DEVELOPMENT
+This argument must take as input an integer indicating gap open penalty to score realignments.
 
     -e , --gap_ext        Gap extension penalty in the position specific scoring matrix. Default: 1
 
-UNDER DEVELOPMENT
+This argument must take as input an integer indicating gap open penalty to score realignments.
+
+
 
     -q , --mapq           Minimum mapping quality allowed in the supplementary alignments. Default: 20
+
+This argument must take as input an integer indicating to minimum mapping quality required for the *BWA MEM*
+ flagged supplementary alignments te be considered as circular DNA support. Unless you have a very good reason to modify this parameter, we suggest you always run your analysis using the default setting.
 
 UNDER DEVELOPMENT
 
