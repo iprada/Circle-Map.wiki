@@ -15,4 +15,5 @@ This is a step-by-step tutorial explaining how to go from the raw sequencing dat
 
 We can download the left and right Illumina reads using the following commands
 
-    NEEDS TO BE INSERTED
+    wget https://raw.githubusercontent.com/iprada/Circle-Map/master/tutorial/repetitive_region1.fastq
+    wget https://raw.githubusercontent.com/iprada/Circle-Map/master/tutorial/repetitive_region2.fastq
