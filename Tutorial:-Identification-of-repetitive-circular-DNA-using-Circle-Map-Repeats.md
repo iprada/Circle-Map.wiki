@@ -19,7 +19,7 @@ We can download the left and right Illumina reads using the following commands
 
 ## Downloading and preparing the reference genome
 
-Now that we have downloaded the raw data, we need to download and prepare the yeast reference genome in order to align the circular DNA reads back. In this tutorial, we will use the SacCer3 version of the yeast genome, which is the most recent one. We can download the yeast chromosomes from UCSC:
+Now that we have downloaded the raw data, we need to download and prepare the yeast reference genome in order to align the circular DNA reads back to it. In this tutorial, we will use the SacCer3 version of the yeast genome, which is the most recent one. We can download the yeast chromosomes from UCSC:
     
     wget https://hgdownload.soe.ucsc.edu/goldenPath/sacCer3/bigZips/chromFa.tar.gz
 
