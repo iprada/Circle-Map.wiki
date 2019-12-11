@@ -6,7 +6,7 @@ This is a step-by-step tutorial explaining how to go from the raw sequencing dat
 * GNU/Linux
 * The Burrows Wheeler aligner ([BWA](https://github.com/lh3/bwa))
 * [SAMtools](https://github.com/samtools/samtools)
-* [https://github.com/iprada/Circle-Map](Circle-Map)
+* [Circle-Map](https://github.com/iprada/Circle-Map)
 
 # Step 1: preparing and downloading the data
 
