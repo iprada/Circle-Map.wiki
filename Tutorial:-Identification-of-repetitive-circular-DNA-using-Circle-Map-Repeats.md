@@ -45,7 +45,7 @@ This command generates a SAM file containing the information about where and how
 
 **Notes:**
 
-    * If your input files are large, you can speed-up BWA increasing the number of cores using the *-t* option.
+* If your input files are large, you can speed-up BWA increasing the number of cores using the *-t* option.
 
 # Step 3: post-processing of the alignment file
 
