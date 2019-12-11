@@ -65,7 +65,7 @@ Finally, we need to index the sorted file:
 
 Finally, we can detect the circles using Circle-Map. Behind the scenes, Circle-Map Repeats is looking at reads with two high scoring alignments as these ones are indicative of circles formed from regions with homology. 
 
-**Circle-Map Repeats** takes as input two arguments. A BAM file sorted by alignment position (indicated with the *-i* argument) and the output filename (indicated with the *-o* argument).
+**Circle-Map Repeats** takes as input two arguments. A BAM file sorted by alignment position (indicated with the *-i* argument) and the output filename (indicated with the *-o* argument). We can execute the algorithm as follows:
 
     Circle-Map Repeats -i sorted_aligned_repetitive_circle.bam -o my_unknown_circle.bed
 
