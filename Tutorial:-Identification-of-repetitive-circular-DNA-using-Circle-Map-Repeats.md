@@ -1,7 +1,6 @@
 # UNDER DEVELOPMENT
 
-This is a step-by-step tutorial explaining how to go from the raw sequencing data (fastq files) to a interpretable file containing the chromosomal coordinates of the repetitive DNA circles present in your sample. In order to create friendly tutorial we have simulated reads from a tandem duplication present in the _Saccharomyces cerevisiae_ genome. The aim of this tutorial is to use *Circle-Map Repeats* to detect the DNA circle formed from the tandem duplication.
-
+This is a step-by-step tutorial explaining how to go from the raw sequencing data (fastq files) to a interpretable file containing the chromosomal coordinates of the repetitive DNA circles present in your sample. In order to create friendly tutorial we have simulated reads from a tandem duplication present in the _Saccharomyces cerevisiae_ genome. The aim of this tutorial is to use *Circle-Map Repeats* to detect the origin of theDNA circle formed from the repetitive region of the yeast genome. 
 ## Requirements to run this tutorial
 
 * GNU/Linux
